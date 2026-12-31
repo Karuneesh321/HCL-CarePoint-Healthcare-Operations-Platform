@@ -80,3 +80,30 @@ so failed executions can be recorded after load rollback.
 
 Successful load counts and audit updates will be committed
 with warehouse changes by the pipeline orchestrator.
+
+## Incremental ETL Strategy
+
+Supported incremental datasets:
+
+1. Laboratory orders.
+2. Payments.
+
+The pipeline uses business-key comparison to identify
+new, modified and unchanged records.
+
+Event-time watermarks are maintained for monitoring,
+but are not used as exclusive extraction filters.
+
+This prevents late-arriving laboratory results and
+historical corrections from being silently skipped.
+
+Watermarks must advance only after successful loading
+and must never move backwards.
+
+## Staging and Rejection Tracking
+
+- Preserves source records as JSON payloads.
+- Associates records with batch and source identifiers.
+- Tracks accepted and rejected records.
+- Persists rejection reasons for investigation.
+- Supports transactional processing and replay.
