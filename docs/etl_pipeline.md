@@ -26,3 +26,32 @@ The target warehouse follows the Mission C MySQL schema.
 - Idempotent upserts.
 - Durable run-control.
 - Partial-load failure recovery.
+
+## Transformation Module
+
+- Implements source-to-target mappings for all warehouse tables.
+- Resolves business identifiers into numeric surrogate keys.
+- Converts date, datetime, decimal and boolean values.
+- Separates accepted records from transformation rejections.
+- Preserves nullable laboratory result timestamps.
+- Derives doctor identities from appointment records.
+
+### Patient Identity Validation
+
+- Unique canonical patient keys: 4,998.
+- Unique canonical patient IDs: 4,998.
+- Maximum canonical IDs per canonical key: 1.
+
+### Doctor Relationship Handling
+
+All 50 doctors are associated with multiple departments.
+Doctor department keys are left NULL to avoid assigning
+incorrect department ownership. Appointment-level
+department relationships are preserved.
+
+### Database Connectivity
+
+- MySQL Server: 8.4.11.
+- Database: carepoint_healthcare.
+- Warehouse tables: 12.
+- Python-to-MySQL connectivity: PASS.
