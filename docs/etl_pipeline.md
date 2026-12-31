@@ -130,3 +130,29 @@ reports/etl/full_20261231_131355_658956.csv
 
 The baseline execution successfully loaded all
 cleaned healthcare records into the MySQL warehouse.
+
+## Decimal Precision Defect and Resolution
+
+During INC-03 duplicate payment replay validation,
+16 payment records were incorrectly classified as
+updated despite containing equivalent monetary values.
+
+Example:
+- Source value: 5379.599999999999
+- MySQL stored value: 5379.60
+
+Root cause:
+Floating-point precision artifacts in source data
+were retained during Decimal conversion.
+
+Solution:
+Normalize decimal values to two decimal places
+using Decimal.quantize and ROUND_HALF_UP before
+warehouse comparison and loading.
+
+This aligns transformed values with the MySQL
+DECIMAL column scale and prevents unnecessary
+updates during identical file replay.
+
+Dedicated decimal precision regression tests
+were added to prevent recurrence.

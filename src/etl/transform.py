@@ -78,6 +78,9 @@ def as_date(value):
 
 
 def as_decimal(value):
+    """Normalize numeric values to warehouse decimal precision."""
+    from decimal import Decimal, ROUND_HALF_UP
+
     value = nullable(value)
 
     if value is None:
@@ -86,9 +89,12 @@ def as_decimal(value):
     result = Decimal(str(value))
 
     if not result.is_finite():
-        raise ValueError("Invalid numeric value")
+        raise ValueError("Non-finite decimal value")
 
-    return result
+    return result.quantize(
+        Decimal("0.01"),
+        rounding=ROUND_HALF_UP,
+    )
 
 
 def as_boolean(value):
