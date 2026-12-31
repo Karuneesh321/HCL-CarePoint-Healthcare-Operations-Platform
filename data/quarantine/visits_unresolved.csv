@@ -1,0 +1,1 @@
+visit_id,appointment_id,patient_id,department_id,checkin_time,consultation_start,consultation_end,visit_status,source_patient_id,rejection_reason,record_classification

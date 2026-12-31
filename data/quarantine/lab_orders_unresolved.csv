@@ -1,0 +1,1 @@
+lab_order_id,visit_id,test_code,ordered_at,sample_collected_at,result_ready_at,lab_status,rejection_reason,record_classification

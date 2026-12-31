@@ -1,0 +1,11 @@
+dataset,source_count,clean_count,exception_count,unresolved_count,reconciliation_status
+department_master,10,10,0,0,PASSED
+patient_master,5031,4998,33,2,PASSED
+appointments,8015,7984,31,0,PASSED
+visits,6000,5976,24,0,PASSED
+lab_orders,7000,6973,27,0,PASSED
+prescriptions,8010,7974,36,0,PASSED
+pharmacy_dispensing,7500,7465,35,0,PASSED
+bills,6010,5971,39,0,PASSED
+payments,6520,6435,85,0,PASSED
+admissions_discharge,1000,986,14,0,PASSED

@@ -1,0 +1,612 @@
+[
+    {
+        "dataset": "patient_master",
+        "total_records": 5031,
+        "total_columns": 9,
+        "duplicate_rows": 20,
+        "duplicate_business_keys": 21,
+        "business_key": "patient_id",
+        "distinct_business_keys": 5010,
+        "missing_business_keys": 0,
+        "columns": [
+            {
+                "column_name": "patient_id",
+                "data_type": "object",
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "distinct_values": 5010
+            },
+            {
+                "column_name": "name_token",
+                "data_type": "object",
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "distinct_values": 5001
+            },
+            {
+                "column_name": "dob",
+                "data_type": "object",
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "distinct_values": 4547
+            },
+            {
+                "column_name": "gender_code",
+                "data_type": "object",
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "distinct_values": 4
+            },
+            {
+                "column_name": "phone_token",
+                "data_type": "object",
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "distinct_values": 5001
+            },
+            {
+                "column_name": "city",
+                "data_type": "object",
+                "null_count": 10,
+                "null_percentage": 0.2,
+                "distinct_values": 4
+            },
+            {
+                "column_name": "registration_date",
+                "data_type": "object",
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "distinct_values": 30
+            },
+            {
+                "column_name": "updated_at",
+                "data_type": "object",
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "distinct_values": 30
+            },
+            {
+                "column_name": "source_system",
+                "data_type": "object",
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "distinct_values": 2
+            }
+        ]
+    },
+    {
+        "dataset": "appointments",
+        "total_records": 8015,
+        "total_columns": 7,
+        "duplicate_rows": 10,
+        "duplicate_business_keys": 15,
+        "business_key": "appointment_id",
+        "distinct_business_keys": 8000,
+        "missing_business_keys": 0,
+        "columns": [
+            {
+                "column_name": "appointment_id",
+                "data_type": "object",
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "distinct_values": 8000
+            },
+            {
+                "column_name": "patient_id",
+                "data_type": "object",
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "distinct_values": 4011
+            },
+            {
+                "column_name": "department_id",
+                "data_type": "object",
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "distinct_values": 10
+            },
+            {
+                "column_name": "doctor_id",
+                "data_type": "object",
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "distinct_values": 50
+            },
+            {
+                "column_name": "appointment_datetime",
+                "data_type": "object",
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "distinct_values": 1606
+            },
+            {
+                "column_name": "status",
+                "data_type": "object",
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "distinct_values": 4
+            },
+            {
+                "column_name": "source_system",
+                "data_type": "object",
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "distinct_values": 1
+            }
+        ]
+    },
+    {
+        "dataset": "visits",
+        "total_records": 6000,
+        "total_columns": 8,
+        "duplicate_rows": 0,
+        "duplicate_business_keys": 0,
+        "business_key": "visit_id",
+        "distinct_business_keys": 6000,
+        "missing_business_keys": 0,
+        "columns": [
+            {
+                "column_name": "visit_id",
+                "data_type": "object",
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "distinct_values": 6000
+            },
+            {
+                "column_name": "appointment_id",
+                "data_type": "object",
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "distinct_values": 5996
+            },
+            {
+                "column_name": "patient_id",
+                "data_type": "object",
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "distinct_values": 3515
+            },
+            {
+                "column_name": "department_id",
+                "data_type": "object",
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "distinct_values": 9
+            },
+            {
+                "column_name": "checkin_time",
+                "data_type": "object",
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "distinct_values": 1575
+            },
+            {
+                "column_name": "consultation_start",
+                "data_type": "object",
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "distinct_values": 5820
+            },
+            {
+                "column_name": "consultation_end",
+                "data_type": "object",
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "distinct_values": 5819
+            },
+            {
+                "column_name": "visit_status",
+                "data_type": "object",
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "distinct_values": 1
+            }
+        ]
+    },
+    {
+        "dataset": "lab_orders",
+        "total_records": 7000,
+        "total_columns": 7,
+        "duplicate_rows": 0,
+        "duplicate_business_keys": 0,
+        "business_key": "lab_order_id",
+        "distinct_business_keys": 7000,
+        "missing_business_keys": 0,
+        "columns": [
+            {
+                "column_name": "lab_order_id",
+                "data_type": "object",
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "distinct_values": 7000
+            },
+            {
+                "column_name": "visit_id",
+                "data_type": "object",
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "distinct_values": 4045
+            },
+            {
+                "column_name": "test_code",
+                "data_type": "object",
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "distinct_values": 4
+            },
+            {
+                "column_name": "ordered_at",
+                "data_type": "object",
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "distinct_values": 3967
+            },
+            {
+                "column_name": "sample_collected_at",
+                "data_type": "object",
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "distinct_values": 3967
+            },
+            {
+                "column_name": "result_ready_at",
+                "data_type": "object",
+                "null_count": 10,
+                "null_percentage": 0.14,
+                "distinct_values": 6790
+            },
+            {
+                "column_name": "lab_status",
+                "data_type": "object",
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "distinct_values": 2
+            }
+        ]
+    },
+    {
+        "dataset": "prescriptions",
+        "total_records": 8010,
+        "total_columns": 6,
+        "duplicate_rows": 10,
+        "duplicate_business_keys": 10,
+        "business_key": "prescription_id",
+        "distinct_business_keys": 8000,
+        "missing_business_keys": 0,
+        "columns": [
+            {
+                "column_name": "prescription_id",
+                "data_type": "object",
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "distinct_values": 8000
+            },
+            {
+                "column_name": "visit_id",
+                "data_type": "object",
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "distinct_values": 4368
+            },
+            {
+                "column_name": "medicine_code",
+                "data_type": "object",
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "distinct_values": 100
+            },
+            {
+                "column_name": "prescribed_quantity",
+                "data_type": "int64",
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "distinct_values": 30
+            },
+            {
+                "column_name": "prescribed_at",
+                "data_type": "object",
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "distinct_values": 4273
+            },
+            {
+                "column_name": "prescription_status",
+                "data_type": "object",
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "distinct_values": 1
+            }
+        ]
+    },
+    {
+        "dataset": "pharmacy_dispensing",
+        "total_records": 7500,
+        "total_columns": 6,
+        "duplicate_rows": 0,
+        "duplicate_business_keys": 0,
+        "business_key": "dispense_id",
+        "distinct_business_keys": 7500,
+        "missing_business_keys": 0,
+        "columns": [
+            {
+                "column_name": "dispense_id",
+                "data_type": "object",
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "distinct_values": 7500
+            },
+            {
+                "column_name": "prescription_id",
+                "data_type": "object",
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "distinct_values": 7496
+            },
+            {
+                "column_name": "medicine_code",
+                "data_type": "object",
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "distinct_values": 101
+            },
+            {
+                "column_name": "dispensed_quantity",
+                "data_type": "int64",
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "distinct_values": 30
+            },
+            {
+                "column_name": "dispensed_at",
+                "data_type": "object",
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "distinct_values": 4150
+            },
+            {
+                "column_name": "dispense_status",
+                "data_type": "object",
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "distinct_values": 1
+            }
+        ]
+    },
+    {
+        "dataset": "bills",
+        "total_records": 6010,
+        "total_columns": 9,
+        "duplicate_rows": 10,
+        "duplicate_business_keys": 10,
+        "business_key": "bill_id",
+        "distinct_business_keys": 6000,
+        "missing_business_keys": 0,
+        "columns": [
+            {
+                "column_name": "bill_id",
+                "data_type": "object",
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "distinct_values": 6000
+            },
+            {
+                "column_name": "visit_id",
+                "data_type": "object",
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "distinct_values": 6000
+            },
+            {
+                "column_name": "bill_date",
+                "data_type": "object",
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "distinct_values": 5819
+            },
+            {
+                "column_name": "consultation_charge",
+                "data_type": "int64",
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "distinct_values": 1192
+            },
+            {
+                "column_name": "lab_charge",
+                "data_type": "int64",
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "distinct_values": 2612
+            },
+            {
+                "column_name": "pharmacy_charge",
+                "data_type": "int64",
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "distinct_values": 1894
+            },
+            {
+                "column_name": "discount",
+                "data_type": "int64",
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "distinct_values": 200
+            },
+            {
+                "column_name": "bill_status",
+                "data_type": "object",
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "distinct_values": 1
+            },
+            {
+                "column_name": "net_amount",
+                "data_type": "int64",
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "distinct_values": 3255
+            }
+        ]
+    },
+    {
+        "dataset": "payments",
+        "total_records": 6520,
+        "total_columns": 7,
+        "duplicate_rows": 20,
+        "duplicate_business_keys": 20,
+        "business_key": "payment_id",
+        "distinct_business_keys": 6500,
+        "missing_business_keys": 0,
+        "columns": [
+            {
+                "column_name": "payment_id",
+                "data_type": "object",
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "distinct_values": 6500
+            },
+            {
+                "column_name": "bill_id",
+                "data_type": "object",
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "distinct_values": 5496
+            },
+            {
+                "column_name": "payment_datetime",
+                "data_type": "object",
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "distinct_values": 5349
+            },
+            {
+                "column_name": "amount",
+                "data_type": "float64",
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "distinct_values": 3561
+            },
+            {
+                "column_name": "payment_mode",
+                "data_type": "object",
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "distinct_values": 4
+            },
+            {
+                "column_name": "payment_status",
+                "data_type": "object",
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "distinct_values": 2
+            },
+            {
+                "column_name": "transaction_reference",
+                "data_type": "object",
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "distinct_values": 6500
+            }
+        ]
+    },
+    {
+        "dataset": "admissions_discharge",
+        "total_records": 1000,
+        "total_columns": 7,
+        "duplicate_rows": 0,
+        "duplicate_business_keys": 0,
+        "business_key": "admission_id",
+        "distinct_business_keys": 1000,
+        "missing_business_keys": 0,
+        "columns": [
+            {
+                "column_name": "admission_id",
+                "data_type": "object",
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "distinct_values": 1000
+            },
+            {
+                "column_name": "patient_id",
+                "data_type": "object",
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "distinct_values": 910
+            },
+            {
+                "column_name": "visit_id",
+                "data_type": "object",
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "distinct_values": 996
+            },
+            {
+                "column_name": "ward_id",
+                "data_type": "object",
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "distinct_values": 10
+            },
+            {
+                "column_name": "admitted_at",
+                "data_type": "object",
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "distinct_values": 991
+            },
+            {
+                "column_name": "discharged_at",
+                "data_type": "object",
+                "null_count": 10,
+                "null_percentage": 1.0,
+                "distinct_values": 982
+            },
+            {
+                "column_name": "discharge_status",
+                "data_type": "object",
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "distinct_values": 2
+            }
+        ]
+    },
+    {
+        "dataset": "department_master",
+        "total_records": 10,
+        "total_columns": 4,
+        "duplicate_rows": 0,
+        "duplicate_business_keys": 0,
+        "business_key": "department_id",
+        "distinct_business_keys": 10,
+        "missing_business_keys": 0,
+        "columns": [
+            {
+                "column_name": "department_id",
+                "data_type": "object",
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "distinct_values": 10
+            },
+            {
+                "column_name": "department_name",
+                "data_type": "object",
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "distinct_values": 10
+            },
+            {
+                "column_name": "department_type",
+                "data_type": "object",
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "distinct_values": 5
+            },
+            {
+                "column_name": "active_flag",
+                "data_type": "int64",
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "distinct_values": 2
+            }
+        ]
+    }
+]

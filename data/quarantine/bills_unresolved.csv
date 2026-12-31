@@ -1,0 +1,1 @@
+bill_id,visit_id,bill_date,consultation_charge,lab_charge,pharmacy_charge,discount,bill_status,net_amount,rejection_reason,record_classification
