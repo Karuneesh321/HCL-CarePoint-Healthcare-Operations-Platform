@@ -1,51 +1,102 @@
 
 import getpass
 from pathlib import Path
+
 import mysql.connector
 
-root = Path(__file__).resolve().parents[1]
-sql_file = root / "src" / "database" / "indexes.sql"
 
-password = getpass.getpass("MySQL root password: ")
+ROOT = Path(__file__).resolve().parents[1]
+SQL_FILE = ROOT / "src" / "database" / "indexes.sql"
+DATABASE = "carepoint_healthcare"
 
-connection = mysql.connector.connect(
-    host="127.0.0.1",
-    port=3306,
-    user="root",
-    password=password,
-    database="carepoint_healthcare"
-)
 
-cursor = connection.cursor()
+def load_sql_statements():
+    """Read SQL file and remove comment lines."""
+    sql = SQL_FILE.read_text(encoding="utf-8")
 
-try:
-    sql = sql_file.read_text(encoding="utf-8")
+    clean_sql = "\n".join(
+        line
+        for line in sql.splitlines()
+        if not line.strip().startswith("--")
+    )
 
-    statements = [
+    return [
         statement.strip()
-        for statement in sql.split(";")
+        for statement in clean_sql.split(";")
         if statement.strip()
     ]
 
-    for statement in statements:
-        cursor.execute(statement)
 
-    print("\nINDEX IMPLEMENTATION SUCCESSFUL")
+def main():
+    if not SQL_FILE.exists():
+        raise FileNotFoundError(f"SQL file not found: {SQL_FILE}")
 
-    cursor.execute("""
-        SELECT TABLE_NAME, INDEX_NAME
-        FROM information_schema.STATISTICS
-        WHERE TABLE_SCHEMA = 'carepoint_healthcare'
-        ORDER BY TABLE_NAME, INDEX_NAME
-    """)
+    password = getpass.getpass("MySQL root password: ")
 
-    indexes = cursor.fetchall()
+    connection = mysql.connector.connect(
+        host="127.0.0.1",
+        port=3306,
+        user="root",
+        password=password,
+        database=DATABASE
+    )
 
-    print("Total indexes:", len(indexes))
+    cursor = connection.cursor()
 
-    for table, index in indexes:
-        print(f"{table}: {index}")
+    created = 0
+    skipped = 0
 
-finally:
-    cursor.close()
-    connection.close()
+    try:
+        statements = load_sql_statements()
+
+        for statement in statements:
+            if statement.upper().startswith("USE "):
+                continue
+
+            parts = statement.split()
+
+            if len(parts) < 5 or parts[0].upper() != "CREATE":
+                raise ValueError(f"Unexpected SQL statement: {statement}")
+
+            index_name = parts[2]
+            table_name = parts[4].split("(")[0]
+
+            cursor.execute(
+                """
+                SELECT COUNT(*)
+                FROM information_schema.statistics
+                WHERE table_schema = %s
+                  AND table_name = %s
+                  AND index_name = %s
+                """,
+                (DATABASE, table_name, index_name)
+            )
+
+            exists = cursor.fetchone()[0] > 0
+
+            if exists:
+                print(f"SKIPPED: {index_name} already exists")
+                skipped += 1
+            else:
+                cursor.execute(statement)
+                print(f"CREATED: {index_name}")
+                created += 1
+
+        connection.commit()
+
+        print("\nINDEX IMPLEMENTATION SUCCESSFUL")
+        print(f"Created: {created}")
+        print(f"Skipped: {skipped}")
+        print(f"Total processed: {created + skipped}")
+
+    except Exception:
+        connection.rollback()
+        raise
+
+    finally:
+        cursor.close()
+        connection.close()
+
+
+if __name__ == "__main__":
+    main()
