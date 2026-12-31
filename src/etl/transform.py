@@ -333,7 +333,7 @@ def transform_record(dataset, record, lookup):
     raise ValueError(f"Unsupported dataset: {dataset}")
 
 
-def transform_dataset(dataset, dataframe, lookup):
+def transform_dataset(dataset, dataframe, lookup, include_row_numbers=False):
     accepted = []
     rejected = []
 
@@ -355,6 +355,9 @@ def transform_dataset(dataset, dataframe, lookup):
                     raise ValueError(
                         f"Missing business key: {key}"
                     )
+
+            if include_row_numbers:
+                result["_source_row_number"] = index + 1
 
             accepted.append(result)
 

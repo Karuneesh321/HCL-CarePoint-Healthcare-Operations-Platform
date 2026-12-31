@@ -107,3 +107,26 @@ and must never move backwards.
 - Tracks accepted and rejected records.
 - Persists rejection reasons for investigation.
 - Supports transactional processing and replay.
+
+## Full Pipeline Execution
+
+Execution date: 31 December 2026
+Batch: BASELINE_001
+
+- Source datasets: 11
+- Logical datasets including derived doctors: 12
+- Cleaned source records: 59,780
+- Derived doctor records: 50
+- Total records processed: 59,830
+- Inserted records: 59,830
+- Updated records: 0
+- Unchanged records: 0
+- Rejected records: 0
+- Successful datasets: 12/12
+- Insertion success rate: 100%
+
+Execution report:
+reports/etl/full_20261231_131355_658956.csv
+
+The baseline execution successfully loaded all
+cleaned healthcare records into the MySQL warehouse.

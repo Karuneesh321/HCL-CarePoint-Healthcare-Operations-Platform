@@ -128,7 +128,9 @@ def load_records(connection, table, records):
             if row.get("transaction_reference")
         }
 
-    for record in records:
+    for original_record in records:
+        record = dict(original_record)
+        row_number = record.pop("_source_row_number", None)
         key = tuple(record[column] for column in keys)
         old = existing.get(key)
 
@@ -142,6 +144,7 @@ def load_records(connection, table, records):
 
                 rejections.append({
                     "business_key": key,
+                    "row_number": row_number,
                     "reason": "DUPLICATE_PAYMENT_REFERENCE",
                 })
 
