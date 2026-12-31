@@ -55,3 +55,28 @@ department relationships are preserved.
 - Database: carepoint_healthcare.
 - Warehouse tables: 12.
 - Python-to-MySQL connectivity: PASS.
+
+## Transactional Loading
+
+- Uses SQLAlchemy and MySQL InnoDB transactions.
+- Resolves warehouse surrogate keys dynamically.
+- Inserts new business identifiers.
+- Updates modified records.
+- Skips unchanged records during replay.
+- Rejects conflicting payment transaction references.
+- Rolls back transactions on unexpected database failures.
+
+## ETL Execution Tracking
+
+Reuses Mission C supporting tables:
+
+- staging_records
+- etl_run_control
+- etl_watermark
+- data_load_audit
+
+Run-control records are created in independent transactions
+so failed executions can be recorded after load rollback.
+
+Successful load counts and audit updates will be committed
+with warehouse changes by the pipeline orchestrator.
