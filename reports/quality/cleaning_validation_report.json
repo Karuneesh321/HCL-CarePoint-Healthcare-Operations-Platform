@@ -1,0 +1,141 @@
+{
+    "datasets_processed": 10,
+    "total_source": 55096,
+    "total_clean": 54772,
+    "total_exceptions": 324,
+    "total_unresolved": 2,
+    "reconciliation_status": "PASSED",
+    "datasets": [
+        {
+            "dataset": "department_master",
+            "source_count": 10,
+            "clean_count": 10,
+            "exception_count": 0,
+            "unresolved_count": 0,
+            "reason_counts": {},
+            "reconciliation_status": "PASSED"
+        },
+        {
+            "dataset": "patient_master",
+            "source_count": 5031,
+            "clean_count": 4998,
+            "exception_count": 33,
+            "unresolved_count": 2,
+            "reason_counts": {
+                "DUPLICATE_RECORD": 20,
+                "RESOLVED_PATIENT_ALIAS": 10,
+                "PATIENT_IDENTITY_COLLISION": 2,
+                "INVALID_CHRONOLOGY": 1
+            },
+            "reconciliation_status": "PASSED"
+        },
+        {
+            "dataset": "appointments",
+            "source_count": 8015,
+            "clean_count": 7984,
+            "exception_count": 31,
+            "unresolved_count": 0,
+            "reason_counts": {
+                "DUPLICATE_RECORD": 15,
+                "UNKNOWN_OR_UNRESOLVED_PATIENT": 11,
+                "INVALID_OR_INACTIVE_DEPARTMENT": 5
+            },
+            "reconciliation_status": "PASSED"
+        },
+        {
+            "dataset": "visits",
+            "source_count": 6000,
+            "clean_count": 5976,
+            "exception_count": 24,
+            "unresolved_count": 0,
+            "reason_counts": {
+                "INVALID_APPOINTMENT_ID": 15,
+                "INVALID_CHRONOLOGY": 5,
+                "UNKNOWN_OR_UNRESOLVED_PATIENT": 4
+            },
+            "reconciliation_status": "PASSED"
+        },
+        {
+            "dataset": "lab_orders",
+            "source_count": 7000,
+            "clean_count": 6973,
+            "exception_count": 27,
+            "unresolved_count": 0,
+            "reason_counts": {
+                "INVALID_VISIT_ID": 27
+            },
+            "reconciliation_status": "PASSED"
+        },
+        {
+            "dataset": "prescriptions",
+            "source_count": 8010,
+            "clean_count": 7974,
+            "exception_count": 36,
+            "unresolved_count": 0,
+            "reason_counts": {
+                "INVALID_VISIT_ID": 21,
+                "DUPLICATE_RECORD": 10,
+                "INVALID_PRESCRIBED_QUANTITY": 5
+            },
+            "reconciliation_status": "PASSED"
+        },
+        {
+            "dataset": "pharmacy_dispensing",
+            "source_count": 7500,
+            "clean_count": 7465,
+            "exception_count": 35,
+            "unresolved_count": 0,
+            "reason_counts": {
+                "INVALID_PRESCRIPTION_ID": 30,
+                "PRESCRIPTION_MEDICINE_MISMATCH": 5
+            },
+            "reconciliation_status": "PASSED"
+        },
+        {
+            "dataset": "bills",
+            "source_count": 6010,
+            "clean_count": 5971,
+            "exception_count": 39,
+            "unresolved_count": 0,
+            "reason_counts": {
+                "INVALID_VISIT_ID": 24,
+                "DUPLICATE_RECORD": 10,
+                "BILL_TOTAL_MISMATCH": 5
+            },
+            "reconciliation_status": "PASSED"
+        },
+        {
+            "dataset": "payments",
+            "source_count": 6520,
+            "clean_count": 6435,
+            "exception_count": 85,
+            "unresolved_count": 0,
+            "reason_counts": {
+                "INVALID_BILL_ID": 60,
+                "DUPLICATE_RECORD": 20,
+                "INVALID_PAYMENT_AMOUNT": 5
+            },
+            "reconciliation_status": "PASSED"
+        },
+        {
+            "dataset": "admissions_discharge",
+            "source_count": 1000,
+            "clean_count": 986,
+            "exception_count": 14,
+            "unresolved_count": 0,
+            "reason_counts": {
+                "INVALID_VISIT_ID": 7,
+                "INVALID_CHRONOLOGY": 5,
+                "UNKNOWN_OR_UNRESOLVED_PATIENT": 2
+            },
+            "reconciliation_status": "PASSED"
+        }
+    ],
+    "operational_findings": [
+        {
+            "dataset": "lab_orders",
+            "finding": "LATE_LAB_RESULT",
+            "records": 10
+        }
+    ]
+}

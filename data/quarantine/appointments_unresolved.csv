@@ -1,0 +1,1 @@
+appointment_id,patient_id,department_id,doctor_id,appointment_datetime,status,source_system,rejection_reason,record_classification,source_patient_id

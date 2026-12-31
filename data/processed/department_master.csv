@@ -1,0 +1,11 @@
+department_id,department_name,department_type,active_flag
+DEP000001,General Medicine,OPD,1
+DEP000002,Cardiology,OPD,1
+DEP000003,Orthopedics,OPD,1
+DEP000004,Neurology,OPD,1
+DEP000005,Pediatrics,OPD,1
+DEP000006,Emergency,Emergency,1
+DEP000007,Laboratory,Diagnostic,1
+DEP000008,Pharmacy,Pharmacy,1
+DEP000009,Surgery,IPD,1
+DEP000010,Radiology,Diagnostic,0
