@@ -1,0 +1,36 @@
+[
+  {
+    "incident": "INC-02",
+    "status": "PASS",
+    "checks": [
+      "Historical laboratory result updated",
+      "No duplicate laboratory records",
+      "Database value verified",
+      "Watermark unchanged"
+    ]
+  },
+  {
+    "incident": "INC-03",
+    "status": "PASS",
+    "checks": [
+      "Duplicate payment file replayed",
+      "Zero duplicate insertions",
+      "All replayed payments unchanged",
+      "Payment amount total unchanged",
+      "Distinct transaction references unchanged"
+    ]
+  },
+  {
+    "incident": "INC-05",
+    "status": "PASS",
+    "checks": [
+      "Injected failure captured",
+      "Warehouse transaction rolled back",
+      "Watermark preserved during failure",
+      "Durable FAILED run-control record",
+      "Restart completed successfully",
+      "Recovered database value verified",
+      "Recovery replay remained idempotent"
+    ]
+  }
+]

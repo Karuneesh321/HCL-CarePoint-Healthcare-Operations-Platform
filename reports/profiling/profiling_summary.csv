@@ -1,0 +1,11 @@
+dataset,total_records,total_columns,duplicate_rows,duplicate_business_keys,business_key,distinct_business_keys,missing_business_keys
+patient_master,5031,9,20,21,patient_id,5010,0
+appointments,8015,7,10,15,appointment_id,8000,0
+visits,6000,8,0,0,visit_id,6000,0
+lab_orders,7000,7,0,0,lab_order_id,7000,0
+prescriptions,8010,6,10,10,prescription_id,8000,0
+pharmacy_dispensing,7500,6,0,0,dispense_id,7500,0
+bills,6010,9,10,10,bill_id,6000,0
+payments,6520,7,20,20,payment_id,6500,0
+admissions_discharge,1000,7,0,0,admission_id,1000,0
+department_master,10,4,0,0,department_id,10,0

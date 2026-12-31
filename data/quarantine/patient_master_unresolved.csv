@@ -1,0 +1,3 @@
+patient_id,name_token,dob,gender_code,phone_token,city,registration_date,updated_at,source_system,rejection_reason,record_classification,canonical_patient_key,canonical_patient_id
+PAT000001,NAME000001,1959-08-18,F,PHONE_TOKEN_000001,Bengaluru,2026-01-03,2026-01-04,HIS,PATIENT_IDENTITY_COLLISION,UNRESOLVED,,
+PAT000001,NAME_COLLISION,1999-05-10,F,PHONE_COLLISION,Bengaluru,2026-01-03,2026-01-04,LEGACY,PATIENT_IDENTITY_COLLISION,UNRESOLVED,,
